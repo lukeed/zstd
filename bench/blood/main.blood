@@ -1,0 +1,65 @@
+namespace native
+
+struct Input { data: Vec<u8>, packed: Vec<u8> }
+
+fn main() needs { std.sys.Host } fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let dir = std.os.args()[0]
+        run("large", parse(std.sys.Fs.read_os(std.path.OsPath.from_str("${dir}/large.bin"))?))?
+        run("small", parse(std.sys.Fs.read_os(std.path.OsPath.from_str("${dir}/small.bin"))?))?
+    }
+}
+
+fn run(group: str, inputs: Vec<Input>) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let size: u64 = 0
+    for input in inputs {
+        assert decode(input.packed, input.data.len()) == input.data
+        let packed = std.compress.zstd.compress(input.data)
+        size += packed.len()
+        assert decode(packed, input.data.len()) == input.data
+    }
+    let decoding = measure(|| {
+        for input in inputs { decode(input.packed, input.data.len()).len().black_box() }
+    })
+    let encoding = measure(|| {
+        for input in inputs { std.compress.zstd.compress(input.data).len().black_box() }
+    })
+    std.sys.Stdio.write_out("decode ${group}\t${decoding}\t0\nencode ${group}\t${encoding}\t${size}\n")?
+}
+
+fn decode(packed: [u8], size: u64) -> Vec<u8> { std.compress.zstd.decompress(packed, size) ?? [] }
+
+fn measure(call: || -> ()) -> u64 {
+    let start = std.perf.now_ns()
+    loop {
+        call()
+        if std.perf.now_ns() - start >= 200000000 { break }
+    }
+    let samples: Vec<u64> = []
+    let total: u64 = 0
+    while samples.len() < 7 || (total < 400000000 && samples.len() < 1000) {
+        let from = std.perf.now_ns()
+        call()
+        let ns = std.perf.now_ns() - from
+        samples.push(ns)
+        total += ns
+    }
+    samples.sort()
+    samples[samples.len() / 2]
+}
+
+fn parse(file: Vec<u8>) -> Vec<Input> {
+    let inputs: Vec<Input> = []
+    let at: u64 = 4
+    for _ in 0..std.bytes.load_u32_le(file, 0) {
+        let size = std.bytes.load_u32_le(file, at).to_u64()
+        let length = std.bytes.load_u32_le(file, at + 4).to_u64()
+        at += 8
+        let data = file[at..at + size].to_vec()
+        at += size
+        let packed = file[at..at + length].to_vec()
+        at += length
+        inputs.push(Input { data: data, packed: packed })
+    }
+    inputs
+}
