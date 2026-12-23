@@ -24,20 +24,20 @@ Times are medians, and lower is better.
 
 ### Encode
 
-| Library            | Level |       large |       size |      small |       size |
-| ------------------ | ----: | ----------: | ---------: | ---------: | ---------: |
-| **@lukeed/zstd**   | **—** | **13.6 ms** | **989 KB** | **9.2 ms** | **320 KB** |
-| @bokuweb/zstd-wasm |     1 |     13.4 ms |    1117 KB |     5.9 ms |     330 KB |
-| @bokuweb/zstd-wasm |     3 |     16.9 ms |    1012 KB |     6.7 ms |     324 KB |
-| @bokuweb/zstd-wasm |     9 |     74.6 ms |     877 KB |    19.5 ms |     316 KB |
-| @hpcc-js/wasm-zstd |     1 |     11.2 ms |    1117 KB |     5.1 ms |     330 KB |
-| @hpcc-js/wasm-zstd |     3 |     13.9 ms |    1012 KB |     5.7 ms |     324 KB |
-| @hpcc-js/wasm-zstd |     9 |     64.2 ms |     877 KB |    16.9 ms |     316 KB |
-| zstd-codec         |     1 |     13.7 ms |    1121 KB |     8.3 ms |     329 KB |
-| zstd-codec         |     3 |     17.0 ms |    1026 KB |     9.2 ms |     324 KB |
-| node:zlib          |     1 |      8.8 ms |    1116 KB |     6.2 ms |     330 KB |
-| node:zlib          |     3 |     10.9 ms |    1015 KB |     6.8 ms |     324 KB |
-| node:zlib          |     9 |     43.7 ms |     876 KB |    16.4 ms |     316 KB |
+| Library            |        Level |       large |       size |      small |       size |
+| ------------------ | -----------: | ----------: | ---------: | ---------: | ---------: |
+| **@lukeed/zstd**   | **only one** | **13.6 ms** | **989 KB** | **9.2 ms** | **320 KB** |
+| @bokuweb/zstd-wasm |            1 |     13.4 ms |    1117 KB |     5.9 ms |     330 KB |
+| @bokuweb/zstd-wasm |            3 |     16.9 ms |    1012 KB |     6.7 ms |     324 KB |
+| @bokuweb/zstd-wasm |            9 |     74.6 ms |     877 KB |    19.5 ms |     316 KB |
+| @hpcc-js/wasm-zstd |            1 |     11.2 ms |    1117 KB |     5.1 ms |     330 KB |
+| @hpcc-js/wasm-zstd |            3 |     13.9 ms |    1012 KB |     5.7 ms |     324 KB |
+| @hpcc-js/wasm-zstd |            9 |     64.2 ms |     877 KB |    16.9 ms |     316 KB |
+| zstd-codec         |            1 |     13.7 ms |    1121 KB |     8.3 ms |     329 KB |
+| zstd-codec         |            3 |     17.0 ms |    1026 KB |     9.2 ms |     324 KB |
+| node:zlib          |            1 |      8.8 ms |    1116 KB |     6.2 ms |     330 KB |
+| node:zlib          |            3 |     10.9 ms |    1015 KB |     6.8 ms |     324 KB |
+| node:zlib          |            9 |     43.7 ms |     876 KB |    16.4 ms |     316 KB |
 
 ## Bun
 
@@ -55,20 +55,20 @@ Times are medians, and lower is better.
 
 ### Encode
 
-| Library            | Level |       large |       size |      small |       size |
-| ------------------ | ----: | ----------: | ---------: | ---------: | ---------: |
-| **@lukeed/zstd**   | **—** | **13.8 ms** | **989 KB** | **8.9 ms** | **320 KB** |
-| @bokuweb/zstd-wasm |     1 |     11.8 ms |    1117 KB |     5.3 ms |     330 KB |
-| @bokuweb/zstd-wasm |     3 |     15.3 ms |    1012 KB |     6.0 ms |     324 KB |
-| @bokuweb/zstd-wasm |     9 |     73.3 ms |     877 KB |    17.2 ms |     316 KB |
-| @hpcc-js/wasm-zstd |     1 |     11.5 ms |    1117 KB |     5.0 ms |     330 KB |
-| @hpcc-js/wasm-zstd |     3 |     14.3 ms |    1012 KB |     5.8 ms |     324 KB |
-| @hpcc-js/wasm-zstd |     9 |     64.6 ms |     877 KB |    16.5 ms |     316 KB |
-| zstd-codec         |     1 |     13.8 ms |    1121 KB |     8.0 ms |     329 KB |
-| zstd-codec         |     3 |     16.8 ms |    1026 KB |     8.9 ms |     324 KB |
-| node:zlib          |     1 |      9.3 ms |    1116 KB |     5.0 ms |     330 KB |
-| node:zlib          |     3 |     10.8 ms |    1015 KB |     5.6 ms |     324 KB |
-| node:zlib          |     9 |     44.1 ms |     876 KB |    15.3 ms |     316 KB |
+| Library            |        Level |       large |       size |      small |       size |
+| ------------------ | -----------: | ----------: | ---------: | ---------: | ---------: |
+| **@lukeed/zstd**   | **only one** | **13.8 ms** | **989 KB** | **8.9 ms** | **320 KB** |
+| @bokuweb/zstd-wasm |            1 |     11.8 ms |    1117 KB |     5.3 ms |     330 KB |
+| @bokuweb/zstd-wasm |            3 |     15.3 ms |    1012 KB |     6.0 ms |     324 KB |
+| @bokuweb/zstd-wasm |            9 |     73.3 ms |     877 KB |    17.2 ms |     316 KB |
+| @hpcc-js/wasm-zstd |            1 |     11.5 ms |    1117 KB |     5.0 ms |     330 KB |
+| @hpcc-js/wasm-zstd |            3 |     14.3 ms |    1012 KB |     5.8 ms |     324 KB |
+| @hpcc-js/wasm-zstd |            9 |     64.6 ms |     877 KB |    16.5 ms |     316 KB |
+| zstd-codec         |            1 |     13.8 ms |    1121 KB |     8.0 ms |     329 KB |
+| zstd-codec         |            3 |     16.8 ms |    1026 KB |     8.9 ms |     324 KB |
+| node:zlib          |            1 |      9.3 ms |    1116 KB |     5.0 ms |     330 KB |
+| node:zlib          |            3 |     10.8 ms |    1015 KB |     5.6 ms |     324 KB |
+| node:zlib          |            9 |     44.1 ms |     876 KB |    15.3 ms |     316 KB |
 
 ## Chromium
 
@@ -85,17 +85,17 @@ Times are medians, and lower is better.
 
 ### Encode
 
-| Library            | Level |       large |       size |      small |       size |
-| ------------------ | ----: | ----------: | ---------: | ---------: | ---------: |
-| **@lukeed/zstd**   | **—** | **14.2 ms** | **989 KB** | **9.4 ms** | **320 KB** |
-| @bokuweb/zstd-wasm |     1 |     13.0 ms |    1117 KB |     6.0 ms |     330 KB |
-| @bokuweb/zstd-wasm |     3 |     16.7 ms |    1012 KB |     6.7 ms |     324 KB |
-| @bokuweb/zstd-wasm |     9 |     75.5 ms |     877 KB |    19.6 ms |     316 KB |
-| @hpcc-js/wasm-zstd |     1 |     11.1 ms |    1117 KB |     5.2 ms |     330 KB |
-| @hpcc-js/wasm-zstd |     3 |     14.3 ms |    1012 KB |     6.0 ms |     324 KB |
-| @hpcc-js/wasm-zstd |     9 |     66.8 ms |     877 KB |    17.2 ms |     316 KB |
-| zstd-codec         |     1 |     14.0 ms |    1121 KB |     7.9 ms |     329 KB |
-| zstd-codec         |     3 |     17.4 ms |    1026 KB |     8.9 ms |     324 KB |
+| Library            |        Level |       large |       size |      small |       size |
+| ------------------ | -----------: | ----------: | ---------: | ---------: | ---------: |
+| **@lukeed/zstd**   | **only one** | **14.2 ms** | **989 KB** | **9.4 ms** | **320 KB** |
+| @bokuweb/zstd-wasm |            1 |     13.0 ms |    1117 KB |     6.0 ms |     330 KB |
+| @bokuweb/zstd-wasm |            3 |     16.7 ms |    1012 KB |     6.7 ms |     324 KB |
+| @bokuweb/zstd-wasm |            9 |     75.5 ms |     877 KB |    19.6 ms |     316 KB |
+| @hpcc-js/wasm-zstd |            1 |     11.1 ms |    1117 KB |     5.2 ms |     330 KB |
+| @hpcc-js/wasm-zstd |            3 |     14.3 ms |    1012 KB |     6.0 ms |     324 KB |
+| @hpcc-js/wasm-zstd |            9 |     66.8 ms |     877 KB |    17.2 ms |     316 KB |
+| zstd-codec         |            1 |     14.0 ms |    1121 KB |     7.9 ms |     329 KB |
+| zstd-codec         |            3 |     17.4 ms |    1026 KB |     8.9 ms |     324 KB |
 
 ## workerd
 
@@ -108,9 +108,9 @@ Times are medians, and lower is better.
 
 ### Encode
 
-| Library          | Level |       large |       size |       small |       size |
-| ---------------- | ----: | ----------: | ---------: | ----------: | ---------: |
-| **@lukeed/zstd** | **—** | **15.3 ms** | **989 KB** | **10.2 ms** | **320 KB** |
+| Library          |        Level |       large |       size |       small |       size |
+| ---------------- | -----------: | ----------: | ---------: | ----------: | ---------: |
+| **@lukeed/zstd** | **only one** | **15.3 ms** | **989 KB** | **10.2 ms** | **320 KB** |
 
 ## Across languages
 
@@ -129,14 +129,14 @@ Native code, next to `@lukeed/zstd` in Node.
 
 ### Encode
 
-| Library                 | Level |       large |       size |      small |       size |
-| ----------------------- | ----: | ----------: | ---------: | ---------: | ---------: |
-| **@lukeed/zstd — Node** | **—** | **13.6 ms** | **989 KB** | **9.2 ms** | **320 KB** |
-| Blood std — Blood       |     — |     10.7 ms |     989 KB |     6.9 ms |     324 KB |
-| zstd (C) — Rust         |     1 |      8.1 ms |    1117 KB |     4.5 ms |     330 KB |
-| zstd (C) — Rust         |     3 |     10.2 ms |    1012 KB |     5.1 ms |     324 KB |
-| zstd (C) — Rust         |     9 |     42.2 ms |     877 KB |    14.0 ms |     316 KB |
-| ruzstd — Rust           |     1 |     39.3 ms |    1628 KB |    16.0 ms |     436 KB |
-| klauspost/compress — Go |     1 |     10.4 ms |    1120 KB |     5.3 ms |     334 KB |
-| klauspost/compress — Go |     3 |     13.2 ms |    1025 KB |     6.1 ms |     325 KB |
-| klauspost/compress — Go |     9 |     17.5 ms |     938 KB |     6.9 ms |     320 KB |
+| Library                 |        Level |       large |       size |      small |       size |
+| ----------------------- | -----------: | ----------: | ---------: | ---------: | ---------: |
+| **@lukeed/zstd — Node** | **only one** | **13.6 ms** | **989 KB** | **9.2 ms** | **320 KB** |
+| Blood std — Blood       |     only one |     10.7 ms |     989 KB |     6.9 ms |     324 KB |
+| zstd (C) — Rust         |            1 |      8.1 ms |    1117 KB |     4.5 ms |     330 KB |
+| zstd (C) — Rust         |            3 |     10.2 ms |    1012 KB |     5.1 ms |     324 KB |
+| zstd (C) — Rust         |            9 |     42.2 ms |     877 KB |    14.0 ms |     316 KB |
+| ruzstd — Rust           |            1 |     39.3 ms |    1628 KB |    16.0 ms |     436 KB |
+| klauspost/compress — Go |            1 |     10.4 ms |    1120 KB |     5.3 ms |     334 KB |
+| klauspost/compress — Go |            3 |     13.2 ms |    1025 KB |     6.1 ms |     325 KB |
+| klauspost/compress — Go |            9 |     17.5 ms |     938 KB |     6.9 ms |     320 KB |

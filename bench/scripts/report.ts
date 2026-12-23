@@ -50,7 +50,7 @@ function both(names: string[], base?: string): string[] {
       if (!task.startsWith("encode large")) continue;
       let large = find(task);
       let small = find(task.replace("large", "small"));
-      let level = task.split(" ")[2] ?? "—";
+      let level = task.split(" ")[2] ?? "only one";
       encode.push([label, level, ms(large), kb(large), ms(small), kb(small)]);
     }
   }
