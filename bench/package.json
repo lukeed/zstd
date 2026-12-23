@@ -1,0 +1,23 @@
+{
+  "name": "bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "all": "bun run data && bun run build && bun run start && bun run report",
+    "build": "bun scripts/build.ts",
+    "data": "bun scripts/data.ts",
+    "report": "bun scripts/report.ts",
+    "start": "bun scripts/run.ts"
+  },
+  "dependencies": {
+    "@bokuweb/zstd-wasm": "0.0.28",
+    "@hpcc-js/wasm-zstd": "1.19.1",
+    "fzstd": "0.1.1",
+    "zstd-codec": "0.1.5",
+    "zstddec": "0.3.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0",
+    "workerd": "1.20260701.1"
+  }
+}

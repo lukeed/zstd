@@ -1,0 +1,9 @@
+namespace encode
+
+extern service Host {
+    fn emit(data: [u8]) = "emit"
+}
+
+/// Compresses `src` to one frame and passes it to `emit`.
+@export("encode")
+pub fn encode(src: [u8]) needs { Host } { Host.emit(std.compress.zstd.compress(src)) }

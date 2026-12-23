@@ -1,0 +1,8 @@
+Package {
+    name: "decode"
+    version: "0.0.0"
+    ffi: Ffi {
+        symbols: ["decode", "emit"]
+        common: Link { ld_flags: ["--allow-undefined"] }
+    }
+}

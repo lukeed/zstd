@@ -1,0 +1,50 @@
+{
+  "name": "@lukeed/zstd",
+  "version": "0.0.0",
+  "description": "Fast Zstandard compression in WebAssembly, for browsers and edge runtimes.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": "lukeed/zstd",
+  "author": {
+    "name": "Luke Edwards",
+    "email": "luke.edwards05@gmail.com",
+    "url": "https://lukeed.com"
+  },
+  "exports": {
+    "./decode": {
+      "types": "./decode.d.ts",
+      "default": "./decode.js"
+    },
+    "./decode.wasm": {
+      "types": "./wasm.d.ts",
+      "default": "./decode.wasm"
+    },
+    "./encode": {
+      "types": "./encode.d.ts",
+      "default": "./encode.js"
+    },
+    "./encode.wasm": {
+      "types": "./wasm.d.ts",
+      "default": "./encode.wasm"
+    },
+    "./package.json": "./package.json"
+  },
+  "keywords": ["compression", "decompression", "wasm", "zstandard", "zstd"],
+  "imports": {
+    "#decode": {
+      "workerd": "./decode.source.js",
+      "bun": "./decode.file.js",
+      "deno": "./decode.node.js",
+      "node": "./decode.node.js",
+      "default": "./decode.fetch.js"
+    },
+    "#encode": {
+      "workerd": "./encode.source.js",
+      "bun": "./encode.file.js",
+      "deno": "./encode.node.js",
+      "node": "./encode.node.js",
+      "default": "./encode.fetch.js"
+    }
+  }
+}

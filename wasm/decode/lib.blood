@@ -1,0 +1,29 @@
+namespace decode
+
+extern service Host {
+    fn emit(data: [u8]) = "emit"
+}
+
+/// Decodes `src` and passes its output to `emit`. With `one`, only the first frame, which must not
+/// be a skippable one. Returns the bytes consumed, or a negative fault.
+@export("decode")
+pub fn decode(src: [u8], one: u32, limit: u32) -> i32 needs { Host } {
+    let used = try run(src, one == 1, limit.to_u64())
+    match used {
+        .Ok(n) => n.to_i32()
+        .Err(.BadMagic) => -1
+        .Err(.Corrupt) => -1
+        .Err(.Truncated) => -2
+        .Err(.ChecksumMismatch) => -3
+        .Err(.OutputTooLarge) => -4
+        .Err(.UnsupportedDict) => -5
+        .Err(.DictMismatch) => -5
+        .Err(.WindowTooLarge) => -6
+    }
+}
+
+fn run(src: [u8], one: bool, limit: u64) -> u64 needs { Host } fails { std.compress.zstd.Error } {
+    let end = if one { std.compress.zstd.scan_frame(src)?.1 } else { src.len() }
+    Host.emit(std.compress.zstd.decompress(src[0..end], limit)?)
+    end
+}
