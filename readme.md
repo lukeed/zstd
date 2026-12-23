@@ -18,7 +18,7 @@ Encode & decode are separate, so you only ship what you use.
 
 | Import                | WebAssembly |  gzip | brotli |
 | --------------------- | ----------: | ----: | -----: |
-| `@lukeed/zstd/encode` |       66 KB | 28 KB |  24 KB |
+| `@lukeed/zstd/encode` |       68 KB | 29 KB |  24 KB |
 | `@lukeed/zstd/decode` |       99 KB | 37 KB |  30 KB |
 
 ```ts
@@ -83,6 +83,23 @@ Bad input throws a `DecodeError`. Its `code` is one of `"corrupt"`, `"truncated"
 - There's no streaming yet. Input & output must fit in memory.
 - Dictionaries aren't supported.
 - Your runtime must support WebAssembly SIMD.
+
+## Benchmarks
+
+Four files (4.9 MB total), and 750 slices of 1 KB each. Times are medians in Chromium 153 on an AMD EPYC 9V45. The C libraries run at level 3, which is their default.
+
+| Task         | **@lukeed/zstd** | @hpcc-js/wasm-zstd | @bokuweb/zstd-wasm | zstd-codec | zstddec |   fzstd |
+| ------------ | ---------------: | -----------------: | -----------------: | ---------: | ------: | ------: |
+| decode large |       **4.1 ms** |             5.3 ms |             5.4 ms |     6.8 ms |  5.0 ms | 16.7 ms |
+| decode small |       **2.8 ms** |             2.9 ms |             3.0 ms |     5.0 ms |  3.0 ms |  9.1 ms |
+| encode large |      **14.2 ms** |            14.3 ms |            16.7 ms |    17.4 ms |       — |       — |
+| ↳ size       |       **989 KB** |            1012 KB |            1012 KB |    1026 KB |       — |       — |
+| encode small |       **9.4 ms** |             6.0 ms |             6.7 ms |     8.9 ms |       — |       — |
+| ↳ size       |       **320 KB** |             324 KB |             324 KB |     324 KB |       — |       — |
+
+So it decodes fastest, and makes slightly smaller files in the same time. But it's slower to encode lots of tiny inputs.
+
+There's more in [`bench/`](bench/readme.md), with every level, Node, Bun, `workerd`, and native C, Rust, Go, Zig & Blood.
 
 ## Build
 
