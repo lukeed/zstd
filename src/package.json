@@ -34,7 +34,13 @@
     },
     "./package.json": "./package.json"
   },
-  "keywords": ["compression", "decompression", "wasm", "zstandard", "zstd"],
+  "keywords": [
+    "compression",
+    "decompression",
+    "wasm",
+    "zstandard",
+    "zstd"
+  ],
   "imports": {
     "#decode": {
       "workerd": "./decode.source.js",
