@@ -14,25 +14,32 @@ bun add @lukeed/zstd
 
 ## Usage
 
-Encode & decode are separate, so you only ship what you use.
-
-| Import                | WebAssembly |  gzip | brotli |
-| --------------------- | ----------: | ----: | -----: |
-| `@lukeed/zstd/encode` |       68 KB | 29 KB |  25 KB |
-| `@lukeed/zstd/decode` |       99 KB | 37 KB |  30 KB |
-
 ```ts
-import { Decoder } from "@lukeed/zstd/decode";
-import { Encoder } from "@lukeed/zstd/encode";
+import * as zstd from "@lukeed/zstd";
 
-let encoder = await Encoder.init();
-let decoder = await Decoder.init();
+let encoder = await zstd.Encoder.init();
+let decoder = await zstd.Decoder.init();
 
 let packed = encoder.encode(new TextEncoder().encode("hello"));
 let data = decoder.decode(packed);
 ```
 
 Only `init` is async. Create one instance and reuse it.
+
+### Encode or decode only
+
+Each half has its own WebAssembly file, and nothing loads until you call its `init`. Bundlers drop the JavaScript you don't use.
+
+But Wrangler uploads both WebAssembly files if you import `@lukeed/zstd`, even if you only use one. So in a Worker, import the half you need:
+
+```ts
+import { Decoder } from "@lukeed/zstd/decode";
+```
+
+| Import                | WebAssembly |  gzip | brotli |
+| --------------------- | ----------: | ----: | -----: |
+| `@lukeed/zstd/encode` |       68 KB | 29 KB |  25 KB |
+| `@lukeed/zstd/decode` |       99 KB | 37 KB |  30 KB |
 
 ### Loading WebAssembly
 

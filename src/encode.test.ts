@@ -65,3 +65,11 @@ test("works on a view into a larger buffer", () => {
   let view = SAMPLES.text.subarray(100, 5000);
   expect(encoder.encode(view)).toEqual(encoder.encode(view.slice()));
 });
+
+test("exports both halves together", async () => {
+  let zstd = await import("../dist/index.js");
+  let encoder = await zstd.Encoder.init();
+  let decoder = await zstd.Decoder.init();
+  let data = new TextEncoder().encode("hello");
+  expect(decoder.decode(encoder.encode(data))).toEqual(data);
+});
