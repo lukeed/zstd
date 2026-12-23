@@ -28,7 +28,7 @@ Only `init` is async. Create one instance and reuse it.
 
 ### Encode or decode only
 
-Each half has its own WebAssembly file, and nothing loads until you call its `init`. Bundlers drop the JavaScript you don't use.
+Each half has its own WebAssembly file, and outside Workers it only loads when you call `init`. Bundlers drop the JavaScript you don't use.
 
 But Wrangler uploads both WebAssembly files if you import `@lukeed/zstd`, even if you only use one. So in a Worker, import the half you need:
 
