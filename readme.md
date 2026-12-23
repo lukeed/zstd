@@ -18,7 +18,7 @@ Encode & decode are separate, so you only ship what you use.
 
 | Import                | WebAssembly |  gzip | brotli |
 | --------------------- | ----------: | ----: | -----: |
-| `@lukeed/zstd/encode` |       68 KB | 29 KB |  24 KB |
+| `@lukeed/zstd/encode` |       68 KB | 29 KB |  25 KB |
 | `@lukeed/zstd/decode` |       99 KB | 37 KB |  30 KB |
 
 ```ts
