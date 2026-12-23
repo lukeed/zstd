@@ -31,7 +31,8 @@ export async function wasm(path?: string): Promise<Record<string, Codec>> {
     "zstd-codec": {
       encode: (data, level) => simple.compress(data, level),
       decode: (data) => simple.decompress(data),
-      levels: LEVELS,
+      // It runs out of memory at level 9.
+      levels: [1, 3],
     },
   };
 }

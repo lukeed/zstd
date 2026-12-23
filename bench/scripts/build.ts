@@ -6,7 +6,10 @@ const ROOT = join(import.meta.dir, "..");
 $.cwd(ROOT);
 await $`mkdir -p out/bin`;
 
-await bundle(["server"], { target: "node", packages: "external" });
+// These find their own files next to their code.
+await bundle(["server"], {
+  external: ["@bokuweb/zstd-wasm", "zstd-codec", "*.wasm", "node:*"],
+});
 await bundle(["browser", "worker"], { external: ["*.wasm", "node:*"] });
 await $`cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm out/js/bokuweb.wasm`;
 

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { zstdDecompressSync } from "node:zlib";
+import { constants, zstdDecompressSync } from "node:zlib";
 
 import { Encoder } from "../dist/encode.js";
 import { bytes, random, SAMPLES, seeded } from "./fixtures";
@@ -45,6 +45,20 @@ test("node:zlib decodes every size to 600, and mixed data", () => {
     let output = bytes(zstdDecompressSync(encoder.encode(data)));
     expect(Buffer.compare(output, data)).toBe(0);
   }
+});
+
+test("browsers accept large output", () => {
+  let data = bytes(Buffer.alloc(20 * 1024 * 1024, SAMPLES.text));
+  let packed = encoder.encode(data);
+  let params = { [constants.ZSTD_d_windowLogMax]: 23 };
+  let output = zstdDecompressSync(packed, { params });
+  expect(Buffer.compare(output, data)).toBe(0);
+});
+
+test("small output has a small header", () => {
+  let header = (size: number) =>
+    encoder.encode(random(size, 1)).length - size - 3 - 4;
+  expect([header(10), header(1000), header(70_000)]).toEqual([6, 7, 9]);
 });
 
 test("works on a view into a larger buffer", () => {

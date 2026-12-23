@@ -4,6 +4,23 @@ extern service Host {
     fn emit(data: [u8]) = "emit"
 }
 
+/// The farthest that std's one-shot matches reach back, as a power of 2.
+const WINDOW: u64 = 22
+
 /// Compresses `src` to one frame and passes it to `emit`.
 @export("encode")
-pub fn encode(src: [u8]) needs { Host } { Host.emit(std.compress.zstd.compress(src)) }
+pub fn encode(src: [u8]) needs { Host } {
+    let frame = std.compress.zstd.compress(src)
+    // std 0.0.19 declares a window as large as the input, which browsers refuse above 8 MiB.
+    let head = try std.compress.zstd.inspect_frame_header(frame)
+    let from = match head {
+        .Ok(info) => info.header_len
+        .Err(_) => 0
+    }
+    assert from > 0
+    let out: Vec<u8> = Vec.with_capacity(frame.len())
+    let options = std.compress.zstd.EncodeOptions { window_log: WINDOW, content_size: .Some(src.len()) }
+    std.compress.zstd.write_frame_header(options, 0, true, mut out)
+    out.push_bytes(frame[from..frame.len()])
+    Host.emit(out)
+}
